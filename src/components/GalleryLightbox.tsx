@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import { blurProps } from "@/lib/blur";
 import type { GalleryItem } from "@/lib/types";
 
 /** Full-screen lightbox overlay with keyboard navigation. */
@@ -92,6 +93,7 @@ export default function GalleryLightbox({
             fill
             sizes="90vw"
             className="object-contain"
+            {...blurProps(item.src)}
           />
         )}
       </div>

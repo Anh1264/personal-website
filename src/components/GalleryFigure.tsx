@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { blurProps } from "@/lib/blur";
 import type { GalleryItem } from "@/lib/types";
 
 /** Presentational single gallery piece, sized to its own aspect ratio. */
@@ -35,6 +36,7 @@ export default function GalleryFigure({
           priority={priority}
           sizes={sizes ?? "(max-width: 768px) 50vw, 33vw"}
           className="object-cover"
+          {...blurProps(item.src)}
         />
       )}
     </figure>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { blurProps } from "@/lib/blur";
 import type { ProjectMeta } from "@/lib/types";
 
 /** One row in the projects index: cover thumbnail + title + brand + excerpt. */
@@ -23,6 +24,7 @@ export default function ProjectRow({
             fill
             sizes="(max-width: 640px) 100vw, 12rem"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            {...blurProps(meta.cover)}
           />
         )}
       </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { blurProps } from "@/lib/blur";
 import type { ProjectMeta } from "@/lib/types";
 
 /** Article shell for /projects/[slug]: editorial header, cover banner, write-up, visual set. */
@@ -47,6 +48,7 @@ export default function ProjectLayout({
             priority
             sizes="(max-width: 896px) 100vw, 896px"
             className="object-cover"
+            {...blurProps(cover)}
           />
         </div>
       )}

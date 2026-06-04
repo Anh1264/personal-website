@@ -33,6 +33,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
             <span className="relative block overflow-hidden">
               <GalleryFigure
                 item={item}
+                priority={i < 3}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
               />
               <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors group-hover:bg-ink/10" />
