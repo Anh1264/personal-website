@@ -1,0 +1,51 @@
+[
+  {
+    "id": "cold-light-01",
+    "src": "/gallery/01.jpg",
+    "type": "image",
+    "title": "Cold light study",
+    "caption": "Editorial test, hard key light",
+    "tags": ["editorial", "concept"],
+    "aspect": "4/5",
+    "date": "2026-05-28"
+  },
+  {
+    "id": "product-square-02",
+    "src": "/gallery/02.jpg",
+    "type": "image",
+    "title": "Capsule still",
+    "caption": "Product-led concept frame",
+    "tags": ["product", "campaign"],
+    "aspect": "1/1",
+    "date": "2026-05-22"
+  },
+  {
+    "id": "portrait-03",
+    "src": "/gallery/03.jpg",
+    "type": "image",
+    "title": "Casting direction",
+    "tags": ["editorial", "lookbook"],
+    "aspect": "3/4",
+    "date": "2026-05-18"
+  },
+  {
+    "id": "wide-04",
+    "src": "/gallery/04.jpg",
+    "type": "image",
+    "title": "Set & atmosphere",
+    "caption": "Wide concept plate",
+    "tags": ["campaign", "concept"],
+    "aspect": "16/9",
+    "date": "2026-05-10"
+  },
+  {
+    "id": "look-05",
+    "src": "/gallery/05.jpg",
+    "type": "image",
+    "title": "Look development",
+    "tags": ["lookbook"],
+    "aspect": "4/5",
+    "date": "2026-05-04",
+    "project": "neon-atelier"
+  }
+]

@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+/*
+  Editorial fashion-print system.
+  White paper base, near-black ink (never #000), one cobalt accent, hairline rules.
+  Light only by design — the base color is white.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: oklch(0.987 0.002 255);
+  --paper-2: oklch(0.965 0.003 255); /* faint panel tint */
+  --ink: oklch(0.2 0.02 264);
+  --ink-soft: oklch(0.46 0.018 264);
+  --ink-faint: oklch(0.62 0.014 264);
+  --hairline: oklch(0.88 0.006 264);
+  --accent: oklch(0.52 0.2 262); /* cobalt — fills */
+  --accent-strong: oklch(0.46 0.19 262); /* cobalt — text on white */
+
+  /* Back-compat aliases for any default tokens. */
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Case-study MDX body. Replaces a typography plugin with explicit editorial rhythm. */
+.case-body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.case-body > * + * {
+  margin-top: 1.25rem;
+}
+.case-body h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.case-body h3 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.case-body a {
+  color: var(--accent-strong);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.case-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.case-body ul {
+  list-style: none;
+  padding: 0;
+}
+.case-body li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.case-body li + li {
+  margin-top: 0.5rem;
+}
+.case-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--accent);
 }
